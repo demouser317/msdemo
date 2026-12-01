@@ -1,5 +1,0 @@
-{
-  "code": "BAD_REQUEST",
-  "message": "The customerId query parameter is required and must be a valid customer identifier.",
-  "correlationId": "7f3b2b4a-9a1f-4d6e-b55d-7f5c2c02a101"
-}
