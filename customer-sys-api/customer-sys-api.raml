@@ -1,0 +1,12 @@
+#%RAML 1.0
+title: customer-sys-api
+version: v1
+protocols:
+  - HTTPS
+mediaType: application/json
+
+uses:
+  common: libraries/common-types.raml
+
+/customer:
+  type: resources.customer-lookup

@@ -1,0 +1,18 @@
+#%RAML 1.0 DataType
+displayName: API Error
+description: Standard error response returned by customer-sys-api.
+type: object
+additionalProperties: false
+properties:
+  code:
+    type: string
+    description: Stable machine-readable error code.
+    example: CUSTOMER_NOT_FOUND
+  message:
+    type: string
+    description: Human-readable error description.
+    example: No customer was found for the supplied customerId.
+  correlationId?:
+    type: string
+    description: Identifier used to trace the request across services.
+    example: 7f3b2b4a-9a1f-4d6e-b55d-7f5c2c02a101
