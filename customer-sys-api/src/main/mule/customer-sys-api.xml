@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:apikit="http://www.mulesoft.org/schema/mule/mule-apikit" xmlns:http="http://www.mulesoft.org/schema/mule/http" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd http://www.mulesoft.org/schema/mule/mule-apikit http://www.mulesoft.org/schema/mule/mule-apikit/current/mule-apikit.xsd http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+  <flow name="customer-sys-api-main">
+    <http:listener config-ref="customer-sys-api-httpListenerConfig" path="/api/*">
+      <http:response statusCode="#[vars.httpStatus default 200]" />
+      <http:error-response statusCode="#[vars.httpStatus default 500]" />
+    </http:listener>
+    <apikit:router config-ref="customer-sys-api-apikitConfig" />
+    <error-handler ref="global-error-handler" />
+  </flow>
+
+  <flow name="get:\customer:customer-sys-api-config">
+    <logger level="INFO" message="#[ 'Customer lookup requested; customerId=' ++ (attributes.queryParams.customerId default 'missing') ]" category="customer-sys-api" />
+    <set-variable variableName="customerId" value="#[attributes.queryParams.customerId]" />
+    <flow-ref name="get-customer-from-external-system" />
+    <logger level="INFO" message="Customer lookup completed successfully" category="customer-sys-api" />
+  </flow>
+</mule>

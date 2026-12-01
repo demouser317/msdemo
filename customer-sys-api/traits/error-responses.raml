@@ -6,16 +6,16 @@ responses:
     body:
       application/json:
         type: common.ApiError
-        example: !include ../errors/bad-request.json
+        example: !include ../errors/bad-request.raml
   404:
     description: No customer was found for the supplied customerId.
     body:
       application/json:
         type: common.ApiError
-        example: !include ../errors/not-found.json
+        example: !include ../errors/not-found.raml
   500:
     description: An unexpected server error occurred.
     body:
       application/json:
         type: common.ApiError
-        example: !include ../errors/internal-server-error.json
+        example: !include ../errors/internal-server-error.raml

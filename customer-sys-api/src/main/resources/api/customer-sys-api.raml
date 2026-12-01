@@ -1,0 +1,22 @@
+#%RAML 1.0
+title: customer-sys-api
+version: v1
+baseUri: https://{host}/api
+baseUriParameters:
+  host:
+    description: Hostname where customer-sys-api is deployed.
+protocols:
+  - HTTPS
+mediaType: application/json
+
+uses:
+  common: libraries/common-types.raml
+
+traits:
+  errorResponses: !include traits/error-responses.raml
+
+resourceTypes:
+  customerLookup: !include resources/customer-lookup.raml
+
+/customer:
+  type: customerLookup

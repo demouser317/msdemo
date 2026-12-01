@@ -1,0 +1,10 @@
+http:
+  listener:
+    port: "${HTTP_LISTENER_PORT}"
+external:
+  customer:
+    protocol: "${EXTERNAL_CUSTOMER_PROTOCOL}"
+    host: "${EXTERNAL_CUSTOMER_HOST}"
+    port: "${EXTERNAL_CUSTOMER_PORT}"
+    path: "${EXTERNAL_CUSTOMER_PATH}"
+    responseTimeout: "${EXTERNAL_CUSTOMER_RESPONSE_TIMEOUT}"

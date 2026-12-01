@@ -1,0 +1,22 @@
+#%RAML 1.0 ResourceType
+usage: GET endpoint for retrieving one customer by the customerId query parameter.
+get:
+  displayName: Get customer by ID
+  description: Retrieves customer information for the supplied customerId.
+  queryParameters:
+    customerId:
+      type: string
+      required: true
+      minLength: 1
+      maxLength: 64
+      pattern: "^[A-Za-z0-9][A-Za-z0-9-]*$"
+      description: Unique identifier of the customer to retrieve.
+      example: CUST-1001
+  is: [ errorResponses ]
+  responses:
+    200:
+      description: Customer details were successfully retrieved.
+      body:
+        application/json:
+          type: common.Customer
+          example: !include ../examples/customer.raml
